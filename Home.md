@@ -38,7 +38,7 @@ using (TemporaryFolder temporaryFolder = new TemporaryFolder())
     string allText = File.ReadAllText(filePath);
     Assert.AreEqual("[0]: test" + "[1]: additional text", allText);
 }
-'''
+```
 
 **TemporaryCollection Samples**
 ```csharp
