@@ -9,4 +9,5 @@ The library implements several types of "File" and "Folder" classes:
 Nuget package can be found: http://nuget.org/packages/NFile.Framework
 
 Also can be installed from nuget:
-**`PM> Install-Package NFile.Framework`**
+
+### **`PM> Install-Package NFile.Framework`**
