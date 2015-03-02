@@ -17,13 +17,15 @@ To install NFile, run the following command in the [Package Manager Console](htt
 
 
 **TemporaryFile Samples**
+```csharp
 using (TemporaryFile temporaryFile = new TemporaryFile())
-`            {`
-`File.WriteAllText(temporaryFile.FileName, "[0]: test");`
-`File.AppendAllText(temporaryFile.FileName, "[1]: additional text");`
-`string allText = File.ReadAllText(temporaryFile.FileName);`
-`Assert.AreEqual("[0]: test" + "[1]: additional text", allText);`
-`}`
+{
+    File.WriteAllText(temporaryFile.FileName, "[0]: test");
+    File.AppendAllText(temporaryFile.FileName, "[1]: additional text");
+    string allText = File.ReadAllText(temporaryFile.FileName);
+    Assert.AreEqual("[0]: test" + "[1]: additional text", allText);
+}
+```
 
 **TemporaryFolder Samples**
 ` using (TemporaryFolder temporaryFolder = new TemporaryFolder())`
