@@ -28,29 +28,32 @@ using (TemporaryFile temporaryFile = new TemporaryFile())
 ```
 
 **TemporaryFolder Samples**
-` using (TemporaryFolder temporaryFolder = new TemporaryFolder())`
-            `{`
-                `string filePath = Path.Combine(temporaryFolder.Folder, "file1.txt");`
-                `File.WriteAllText(filePath, "[0]: test");`
-                `File.AppendAllText(filePath, "[1]: additional text");`
+```csharp
+using (TemporaryFolder temporaryFolder = new TemporaryFolder())
+{
+    string filePath = Path.Combine(temporaryFolder.Folder, "file1.txt");
+    File.WriteAllText(filePath, "[0]: test");
+    File.AppendAllText(filePath, "[1]: additional text");
 
-                `string allText = File.ReadAllText(filePath);`
-                `Assert.AreEqual("[0]: test" + "[1]: additional text", allText);`
-            `}`
+    string allText = File.ReadAllText(filePath);
+    Assert.AreEqual("[0]: test" + "[1]: additional text", allText);
+}
 
 **TemporaryCollection Samples**
-            `string fileName;`
-            `string folderName;`
-            `using (var temporaryCollection = new TemporaryCollection())`
-            `{`
-                `ITemporaryFile file = temporaryCollection.AddFile();`
-                `ITemporaryFolder folder = temporaryCollection.AddFolder();`
+```csharp
+string fileName;`
+string folderName;`
+using (var temporaryCollection = new TemporaryCollection())
+{
+    ITemporaryFile file = temporaryCollection.AddFile();
+    ITemporaryFolder folder = temporaryCollection.AddFolder();
 
-                `fileName = file.FileName;`
-                `folderName = folder.Folder;`
+    fileName = file.FileName;
+    folderName = folder.Folder;
 
-                `Assert.IsTrue(File.Exists(fileName));`
-                `Assert.IsTrue(Directory.Exists(folderName));`
-            `}`
-            `Assert.IsFalse(File.Exists(fileName));`
-            `Assert.IsFalse(Directory.Exists(folderName));`
+    Assert.IsTrue(File.Exists(fileName));
+    Assert.IsTrue(Directory.Exists(folderName));
+}
+Assert.IsFalse(File.Exists(fileName));
+Assert.IsFalse(Directory.Exists(folderName));
+```
